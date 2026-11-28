@@ -32,14 +32,14 @@ const slug=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const courseUrl=c=>'formation.html?c='+encodeURIComponent(c.id!=null?c.id:slug(c.fr));
 const artIn=c=>c.img?`<img src="${c.img}" alt="" loading="lazy">`:(c.ico||'');
 // Mode de formation : en ligne, présentiel à Hussein Dey (Alger) ou présentiel à Boumerdès. Une formation peut en proposer plusieurs.
-const MODES={online:{fr:'En ligne',ar:'عن بعد',s:{fr:'En ligne',ar:'عن بعد'}},alger:{fr:'Présentiel à Hussein Dey, Alger',ar:'حضوري في حسين داي، الجزائر',s:{fr:'Présentiel · Alger',ar:'حضوري · الجزائر'}},boumerdes:{fr:'Présentiel à Boumerdès',ar:'حضوري في بومرداس',s:{fr:'Présentiel · Boumerdès',ar:'حضوري · بومرداس'}}};
+const MODES={online:{fr:'En ligne',ar:'عن بعد',s:{fr:'En ligne',ar:'عن بعد'}},alger:{fr:'Présentiel à Hussein Dey, Alger',ar:'حضوري في حسين داي، الجزائر',s:{fr:'Présentiel · Alger',ar:'حضوري · الجزائر'}},boumerdes:{fr:'Présentiel à Alilikia, Boumerdès',ar:'حضوري في عليليقية، بومرداس',s:{fr:'Présentiel · Boumerdès',ar:'حضوري · بومرداس'}}};
 const parseModes=c=>{const m=String(c&&c.modes!=null?c.modes:'alger').split(',').map(x=>x.trim()).filter(k=>MODES[k]);return m.length?m:['alger']};
 const modePills=(c,l,p)=>parseModes(c).map(k=>`<span class="${p||''}mode m-${k}">${MODES[k].s[l]}</span>`).join('');
 // Coordonnées de l'école : valeurs par défaut, remplacées par la table Supabase « settings » (modifiable dans Admin > Contact du site).
 const SET0={phone:'+213 541 89 68 56',whatsapp:'213541896856',email:'',facebook:'https://www.facebook.com/profile.php?id=61582728515930',instagram:'https://www.instagram.com/massardemain/',
 alger_s_fr:'Hussein Dey, Alger, en face du tramway Tripoli',alger_s_ar:'حسين داي، الجزائر، أمام ترامواي طرابلس',
 alger_fr:'École de Hussein Dey, en face de la station de tramway Tripoli (mosquée), près de la gare et du métro, juste à côté de la préfecture de police (14), Alger.',alger_ar:'مقر مدرسة حسين داي، أمام محطة ترامواي طرابلس (مسجد)، وقريب من محطة القطار والمترو، بالضبط جانب محافظة الشرطة (14)، الجزائر العاصمة.',alger_map:'Tramway Tripoli Hussein Dey Alger',
-boum_s_fr:'',boum_s_ar:'',boum_fr:'',boum_ar:'',boum_map:''};
+boum_s_fr:'Alilikia, wilaya de Boumerdès',boum_s_ar:'عليليقية، ولاية بومرداس',boum_fr:'École d’Alilikia, wilaya de Boumerdès.',boum_ar:'مقر مدرسة عليليقية، ولاية بومرداس.',boum_map:'Alilikia Boumerdès'};
 let SET={...SET0};
 const mergeSet=d=>{if(d)Object.keys(SET0).forEach(k=>{if(d[k]!=null)SET[k]=d[k]})};
 const hasBoum=()=>!!(SET.boum_s_fr||SET.boum_s_ar||SET.boum_fr||SET.boum_ar);

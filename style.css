@@ -648,3 +648,18 @@ footer .foot-brand .logo-img.logo-full{height:44px}
 .mode.m-online{background:#E3F6EC;color:#17804A}.mode.m-boumerdes{background:#FFF1DC;color:#B26A00}
 .cp-modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.cp-modes .mode{font-size:.78rem}
 @media(max-width:520px){.mode{font-size:.64rem;padding:2px 8px}}
+
+/* deux écoles */
+.b-locs{margin-top:12px;font-weight:700;opacity:.95}
+.schools{margin:clamp(26px,3vw,48px) 0}
+.sh-head{margin-bottom:18px}.sh-head h2{font-size:clamp(1.4rem,2.4vw,2rem);font-weight:800;line-height:1.25}.sh-head p{color:var(--mut);margin-top:6px}
+.sgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.school{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--r,22px);padding:clamp(20px,2.2vw,30px);display:grid;gap:8px;align-content:start;box-shadow:0 8px 24px rgba(30,50,120,.05)}
+.school::before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:linear-gradient(90deg,#3B63F5,#38A3FF)}
+.school.s2::before{background:linear-gradient(90deg,#E8890C,#F5A524)}
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.s-top i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#E8F0FF;color:#3B63F5}.s2 .s-top i{background:#FFF1DC;color:#B26A00}
+.s-n{font-weight:800;font-size:.8rem;padding:4px 12px;border-radius:99px;background:#EAF0FF;color:#2347C8}.s2 .s-n{background:#FFF1DC;color:#B26A00}
+.school h3{font-size:clamp(1.4rem,2vw,1.8rem);font-weight:800;line-height:1.2}.s-w{color:var(--mut);font-weight:700}
+.school p{color:var(--mut);line-height:1.55}
+.s-btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:10px}.s-link{font-weight:800;text-decoration:none;color:#3B63F5}

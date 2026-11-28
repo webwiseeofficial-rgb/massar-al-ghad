@@ -42,7 +42,7 @@ function renderCourse(l){const box=$('#cpage');if(!box)return;
  $('#cgridmore').innerHTML=COURSES.filter(x=>x!==c).sort((a,b)=>(b.cat==c.cat)-(a.cat==c.cat)).slice(0,3).map(x=>card(x,l)).join('')}
 function renderMode(){const sel=$('#mode'),row=$('#mrow');if(!sel||!row)return;const l=LANG,name=($('#course')&&$('#course').value)||($('#ccourse')&&$('#ccourse').value)||'',c=COURSES.find(x=>x.fr==name);
  if(!c){row.hidden=true;sel.innerHTML='';sel.required=false;return}
- const ms=parseModes(c),cur=sel.value;
+ const ms=parseModes(c),cur=sel.value||QS.get('mode')||'';
  sel.innerHTML=(ms.length>1?`<option value="">${T[l].pickMode}</option>`:'')+ms.map(k=>`<option value="${k}">${MODES[k][l]}</option>`).join('');
  sel.value=ms.includes(cur)?cur:(ms.length==1?ms[0]:'');row.hidden=false;sel.required=true}
 if($('#course'))$('#course').addEventListener('change',renderMode);
@@ -56,8 +56,10 @@ function applySet(){const $$=q=>document.querySelectorAll(q),bo=hasBoum();
  $$('[data-boum]').forEach(e=>e.hidden=!bo);
  const put=(q,fr,ar)=>$$(q).forEach(e=>{const f=e.querySelector('.fr'),a=e.querySelector('.ar');if(f)f.textContent=fr;if(a)a.textContent=ar});
  put('[data-addr=alger]',SET.alger_fr||SET.alger_s_fr,SET.alger_ar||SET.alger_s_ar);
+ put('[data-addr=alger-s]',SET.alger_s_fr||SET.alger_fr,SET.alger_s_ar||SET.alger_ar);
+ put('[data-addr=boum-s]',SET.boum_s_fr||SET.boum_fr,SET.boum_s_ar||SET.boum_ar);
  put('[data-addr=boum]',SET.boum_fr||SET.boum_s_fr,SET.boum_ar||SET.boum_s_ar);
- put('[data-set=cities]',bo?'Hussein Dey · Boumerdès':'Hussein Dey, Alger',bo?'حسين داي · بومرداس':'حسين داي، الجزائر');
+ put('[data-set=cities]',bo?'Hussein Dey · Alilikia (Boumerdès)':'Hussein Dey, Alger',bo?'حسين داي · عليليقية (بومرداس)':'حسين داي، الجزائر');
  $$('[data-map]').forEach(f=>{const q=f.dataset.map=='boum'?SET.boum_map:SET.alger_map;if(q){const u='https://www.google.com/maps?q='+encodeURIComponent(q)+'&output=embed';if(f.getAttribute('src')!=u)f.src=u}});
  window.buildFooter&&buildFooter()}
 SETP.then(applySet);
