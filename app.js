@@ -66,7 +66,7 @@ if($('#chips'))$('#chips').onclick=e=>{const k=e.target.dataset.k;if(k){CAT=k;re
 if($('#form'))$('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),m=$('#msg');d.lang=LANG;d.course=d.course||'Contact';if(!d.birthdate)delete d.birthdate;if(!d.mode)delete d.mode;
  if(!sb){open('https://wa.me/'+waNum()+'?text='+encodeURIComponent(`${d.name} | ${d.phone} | ${d.course}${d.mode&&MODES[d.mode]?' | '+MODES[d.mode].fr:''}${d.birthdate?' | '+d.birthdate:''}${d.message?' | '+d.message:''}`),'_blank');return}
  m.textContent=T[LANG].send;const {error}=await sb.from('registrations').insert(d);
- if(error){m.textContent=T[LANG].err+' '+SET.phone}else{f.reset();m.textContent=T[LANG].ok}};
+ if(error){console.error('Supabase:',error);m.textContent=T[LANG].err+' '+SET.phone+(QS.get('debug')?' ['+(error.code||'')+' '+error.message+']':'')}else{f.reset();m.textContent=T[LANG].ok}};
 setLang(LANG);
 const LOCAL=[...COURSES];
 if(sb)sb.from('courses').select('*').order('sort').then(({data})=>{if(data&&data.length){COURSES=data.filter(r=>!r.hidden).map(r=>{const L=LOCAL.find(x=>x.fr==r.fr)||{};return{...r,img:r.img||L.img,desc_fr:r.desc_fr||L.desc_fr,desc_ar:r.desc_ar||L.desc_ar}})}READY=true;render()},()=>{READY=true;render()});
