@@ -38,7 +38,7 @@ drop policy if exists "public reads settings" on settings;
 drop policy if exists "admin manages settings" on settings;
 
 create policy "public read courses" on courses for select using(not coalesce(hidden,false));
-create policy "public can register" on registrations for insert to anon with check(length(name)>1 and length(phone)>=8 and status='new' and coalesce(paid,false)=false);
+create policy "public can register" on registrations for insert to anon, authenticated with check(length(name)>1 and length(phone)>=8 and status='new' and coalesce(paid,false)=false);
 create policy "admin manages courses" on courses for all to authenticated using(public.is_admin()) with check(public.is_admin());
 create policy "admin reads registrations" on registrations for select to authenticated using(public.is_admin());
 create policy "admin updates registrations" on registrations for update to authenticated using(public.is_admin());
