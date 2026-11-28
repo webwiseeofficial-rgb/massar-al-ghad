@@ -641,3 +641,10 @@ footer .foot-brand .logo-img.logo-full{height:44px}
 .fsoc a{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);transition:background .2s,transform .2s,border-color .2s}
 .fsoc a:hover{background:var(--grad,var(--blue));border-color:transparent;transform:translateY(-2px)}
 @media(max-width:600px){.top .logo-img.logo-full{height:34px}footer .foot-brand .logo-img.logo-full{height:38px}.fsoc a{width:40px;height:40px}}
+
+/* mode de formation */
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.mode{display:inline-flex;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:99px;background:#EAF0FF;color:#2347C8;white-space:nowrap}
+.mode.m-online{background:#E3F6EC;color:#17804A}.mode.m-boumerdes{background:#FFF1DC;color:#B26A00}
+.cp-modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.cp-modes .mode{font-size:.78rem}
+@media(max-width:520px){.mode{font-size:.64rem;padding:2px 8px}}

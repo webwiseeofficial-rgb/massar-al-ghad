@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <header class="top" id="site-header"></header>
@@ -27,6 +27,7 @@
 <label><span class="fr">Téléphone</span><span class="ar">رقم الهاتف</span><input name="phone" type="tel" required minlength="8" dir="ltr" autocomplete="tel"></label>
 <label><span class="fr">Date de naissance</span><span class="ar">تاريخ الميلاد</span><input name="birthdate" type="date" required min="1930-01-01" dir="ltr" autocomplete="bday"></label>
 <label><span class="fr">E-mail (facultatif)</span><span class="ar">البريد الإلكتروني (اختياري)</span><input name="email" type="email" dir="ltr"></label>
+<label class="full" id="mrow" hidden><span class="fr">Mode de formation</span><span class="ar">نمط التكوين</span><select name="mode" id="mode"></select></label>
 <label class="full"><span class="fr">Message (facultatif)</span><span class="ar">رسالة (اختياري)</span><textarea name="message" rows="3"></textarea></label>
 <button class="btn dark" type="submit"><span class="fr">Envoyer ma demande</span><span class="ar">أرسل طلبي</span><b class="arr">→</b></button><p id="msg" role="status"></p></form>
 </aside>
@@ -36,5 +37,5 @@
 </main>
 <footer id="site-footer"></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script><script src="layout.js?v=8"></script><script src="common.js"></script><script src="app.js"></script>
+<script src="config.js"></script><script src="layout.js?v=9"></script><script src="common.js"></script><script src="app.js"></script>
 </body></html>
