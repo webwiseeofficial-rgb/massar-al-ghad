@@ -48,6 +48,8 @@ function renderMode(){const sel=$('#mode'),row=$('#mrow');if(!sel||!row)return;c
 if($('#course'))$('#course').addEventListener('change',renderMode);
 /* ---------- coordonnées modifiables (Admin > Contact du site) ---------- */
 function applySet(){const $$=q=>document.querySelectorAll(q),bo=hasBoum();
+ const lg=(SET.logo||'').replace(/"/g,'');try{lg&&!lg.startsWith('data:')?localStorage.setItem('mag_logo',lg):localStorage.removeItem('mag_logo')}catch(e){}
+ $$('#site-header .logo-img').forEach(i=>{const u=lg||'logo-compact.svg';if(i.getAttribute('src')!=u)i.src=u});
  $$('[data-set=tel]').forEach(a=>a.href='tel:+'+intl(SET.phone));
  $$('[data-set=wa]').forEach(a=>a.href='https://wa.me/'+waNum());
  $$('[data-set=phone]').forEach(e=>{const sp=[...e.querySelectorAll('span')];(sp.length?sp:[e]).forEach(x=>x.textContent=SET.phone)});

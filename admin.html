@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=2">
+<link rel="stylesheet" href="admin.css?v=4">
 </head>
 <body>
 
@@ -38,6 +38,7 @@
       <small><span class="fr">Aperçu</span><span class="ar">نظرة عامة</span></small>
       <a href="#dash" data-v="dash"><i data-ic="dash"></i><span class="fr">Tableau de bord</span><span class="ar">لوحة التحكم</span></a>
       <a href="#reg" data-v="reg"><i data-ic="reg"></i><span class="fr">Inscriptions</span><span class="ar">التسجيلات</span><em id="nbNew" hidden></em></a>
+      <a href="#pay" data-v="pay"><i data-ic="coin"></i><span class="fr">Encaissements</span><span class="ar">التحصيلات</span></a>
       <a href="#crs" data-v="crs"><i data-ic="crs"></i><span class="fr">Formations</span><span class="ar">التكوينات</span></a>
       <small><span class="fr">Réglages</span><span class="ar">الإعدادات</span></small>
       <a href="#set" data-v="set"><i data-ic="phone"></i><span class="fr">Contact du site</span><span class="ar">معلومات الاتصال</span></a>
@@ -89,6 +90,20 @@
         <div class="a-card a-flush"><div class="a-tbl" id="tbl-all"></div></div>
       </section>
 
+      <!-- Encaissements -->
+      <section id="v-pay" hidden>
+        <div class="a-range" id="rng-pay"></div>
+        <div class="a-stats" id="pstats"></div>
+        <div class="a-toolbar">
+          <div class="a-chips" id="pchips"></div>
+          <select class="a-select" id="pcf"></select>
+          <select class="a-select" id="pmf"></select>
+          <select class="a-select" id="pmt"></select>
+          <button class="a-btn a-sm" id="pcsv" type="button"><i data-ic="dl"></i><span id="pcsvT"></span></button>
+        </div>
+        <div class="a-card a-flush"><div class="a-tbl" id="tbl-pay"></div></div>
+      </section>
+
       <!-- Contact du site -->
       <section id="v-set" hidden>
         <form id="setForm" class="a-setform" autocomplete="off"></form>
@@ -113,6 +128,7 @@
       <label><span><span class="fr">Nom (arabe)</span><span class="ar">الاسم (بالعربية)</span></span><input name="ar" required dir="rtl"></label>
       <label><span><span class="fr">Catégorie</span><span class="ar">الفئة</span></span><select name="cat" id="ccat"></select></label>
       <label><span><span class="fr">Durée (mois)</span><span class="ar">المدة (بالأشهر)</span></span><input name="months" type="number" min="1" max="36" value="3" required></label>
+      <label><span><span class="fr">Prix (DA)</span><span class="ar">السعر (د.ج)</span></span><input name="price" type="number" min="0" step="100" placeholder="15000" dir="ltr"></label>
       <label class="wide"><span><span class="fr">Contenu / outils</span><span class="ar">المحتوى / الأدوات</span></span><input name="tools" placeholder="Word · Excel · PowerPoint"></label>
       <label class="wide"><span><span class="fr">Description (français)</span><span class="ar">الوصف (بالفرنسية)</span></span><textarea name="desc_fr" rows="3"></textarea></label>
       <label class="wide"><span><span class="fr">Description (arabe)</span><span class="ar">الوصف (بالعربية)</span></span><textarea name="desc_ar" rows="3" dir="rtl"></textarea></label>
@@ -137,7 +153,19 @@
     <div class="a-dfoot"><button class="a-pill" type="button" id="cCancel"><span class="fr">Annuler</span><span class="ar">إلغاء</span></button><button class="a-btn" type="submit"><span class="fr">Enregistrer</span><span class="ar">حفظ</span><b class="arr">→</b></button></div>
   </form>
 </dialog>
+<dialog class="a-dlg a-pdlg" id="pdlg">
+  <form id="pform" autocomplete="off">
+    <div class="a-dhead"><h2 id="pdTitle"></h2><button class="a-icon" type="button" id="pdClose" aria-label="Close"><i data-ic="x"></i></button></div>
+    <p class="a-who2" id="pdWho"></p>
+    <div class="a-fgrid">
+      <label><span id="pdAmL"></span><input name="amount" type="number" min="0" step="100" required dir="ltr"></label>
+      <label><span id="pdMeL"></span><select name="method" id="pdMe"></select></label>
+      <label class="wide"><span id="pdDaL"></span><input name="date" type="date" required dir="ltr"></label>
+    </div>
+    <div class="a-dfoot"><button class="a-pill a-undo" type="button" id="pdUndo" hidden></button><button class="a-pill" type="button" id="pdCancel"></button><button class="a-btn" type="submit"><span id="pdSave"></span><b class="arr">→</b></button></div>
+  </form>
+</dialog>
 <div class="a-toast" id="toast" role="status" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script><script src="common.js"></script><script src="admin.js?v=2"></script>
+<script src="config.js"></script><script src="common.js?v=3"></script><script src="admin.js?v=3"></script>
 </body></html>

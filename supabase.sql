@@ -21,6 +21,10 @@ alter table registrations add column if not exists mode text;
 -- Encaissement : l'étudiant a-t-il payé ?
 alter table registrations add column if not exists paid boolean default false;
 alter table registrations add column if not exists paid_at timestamptz;
+-- Encaissements : montant reçu (DA), moyen de paiement (cash, ccp, baridimob, transfer, other) et prix de chaque formation (DA)
+alter table registrations add column if not exists amount int;
+alter table registrations add column if not exists pay_method text;
+alter table courses add column if not exists price int;
 update registrations set paid=false where paid is null;
 -- Informations de contact modifiables depuis l'admin (une seule ligne, id = 1)
 create table if not exists settings(id int primary key check(id=1),data jsonb not null default '{}'::jsonb,updated_at timestamptz default now());
@@ -38,7 +42,7 @@ drop policy if exists "public reads settings" on settings;
 drop policy if exists "admin manages settings" on settings;
 
 create policy "public read courses" on courses for select using(not coalesce(hidden,false));
-create policy "public can register" on registrations for insert to anon, authenticated with check(length(name)>1 and length(phone)>=8 and status='new' and coalesce(paid,false)=false);
+create policy "public can register" on registrations for insert to anon, authenticated with check(length(name)>1 and length(phone)>=8 and status='new' and coalesce(paid,false)=false and amount is null);
 create policy "admin manages courses" on courses for all to authenticated using(public.is_admin()) with check(public.is_admin());
 create policy "admin reads registrations" on registrations for select to authenticated using(public.is_admin());
 create policy "admin updates registrations" on registrations for update to authenticated using(public.is_admin());
@@ -70,6 +74,17 @@ create policy "public reads course videos" on storage.objects for select using(b
 create policy "admin uploads course videos" on storage.objects for insert to authenticated with check(bucket_id='course-videos' and public.is_admin());
 create policy "admin updates course videos" on storage.objects for update to authenticated using(bucket_id='course-videos' and public.is_admin());
 create policy "admin deletes course videos" on storage.objects for delete to authenticated using(bucket_id='course-videos' and public.is_admin());
+
+-- Logo du site (modifiable depuis Admin > Contact du site)
+insert into storage.buckets(id,name,public,file_size_limit) values('site-assets','site-assets',true,5242880) on conflict do nothing;
+drop policy if exists "public reads site assets" on storage.objects;
+drop policy if exists "admin uploads site assets" on storage.objects;
+drop policy if exists "admin updates site assets" on storage.objects;
+drop policy if exists "admin deletes site assets" on storage.objects;
+create policy "public reads site assets" on storage.objects for select using(bucket_id='site-assets');
+create policy "admin uploads site assets" on storage.objects for insert to authenticated with check(bucket_id='site-assets' and public.is_admin());
+create policy "admin updates site assets" on storage.objects for update to authenticated using(bucket_id='site-assets' and public.is_admin());
+create policy "admin deletes site assets" on storage.objects for delete to authenticated using(bucket_id='site-assets' and public.is_admin());
 
 -- Rafraîchit le cache de Supabase pour qu'il voie les nouvelles colonnes
 notify pgrst, 'reload schema';

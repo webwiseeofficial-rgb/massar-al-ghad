@@ -29,3 +29,10 @@ Footer social links (Facebook, Instagram) are in `layout.js`.
 - **Encaissé** : bouton dans chaque inscription (colonnes `paid`, `paid_at`), compteur « Encaissées » et export CSV.
 - **Contact du site** (Admin > Contact du site) : téléphone, WhatsApp, e-mail, réseaux, adresses Hussein Dey et Boumerdès (table `settings`). L'école de Boumerdès n'apparaît sur le site que si son adresse est remplie.
 - **Important** : relancer `supabase.sql` une fois (il ajoute les nouvelles colonnes et la table `settings`).
+
+## Encaissements et logo (v3)
+- **Encaissements** (Admin > Encaissements) : total encaissé sur la période (filtrée par date d'encaissement), nombre de paiements, encaissé aujourd'hui, reste à encaisser. Deux listes : « Encaissés » (montant, moyen : espèces, CCP, BaridiMob, virement, autre ; modifier ou annuler) et « À encaisser » (bouton Encaisser). Export CSV de chaque liste.
+- Le bouton « Encaissé » des inscriptions ouvre maintenant une fenêtre : montant (pré-rempli avec le prix de la formation), moyen de paiement, date.
+- **Prix** : champ « Prix (DA) » dans Admin > Formations > modifier (colonne `courses.price`). Sert au montant par défaut et au « reste à encaisser ». Les anciens encaissements sans montant sont comptés au prix de la formation.
+- **Logo** (Admin > Contact du site > Logo du site) : changer le logo de l'en-tête (fond clair) et, séparément, celui du pied de page (fond sombre). PNG, JPG, WebP ou SVG, 5 Mo max, enregistré tout de suite dans le bucket `site-assets`. « Rétablir l'original » revient au logo d'origine.
+- **Important** : relancer `supabase.sql` une fois (colonnes `amount`, `pay_method`, `price` et bucket `site-assets`).
