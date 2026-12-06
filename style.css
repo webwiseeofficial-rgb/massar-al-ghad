@@ -676,13 +676,3 @@ footer .foot-brand .logo-img.logo-full{height:56px}
 .panel .p-logo img{height:44px;width:auto;max-width:100%}
 .panel .p-logo.plaque img{height:124px;width:auto;max-width:none;border-radius:12px}
 .s-logo{height:clamp(240px,25vw,310px)}
-
-/* ===== top info bar ===== */
-.topbar{background:var(--ink);color:#fff;font-size:.9rem}
-.topbar>div{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px var(--gx);min-height:40px}
-.topbar p{margin:0;opacity:.95}
-.topbar .tb-c{display:flex;align-items:center;gap:28px}
-.topbar a{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none}
-.topbar a svg{color:#8CC8F5;flex:none}
-.topbar a:hover{color:#8CC8F5}
-@media(max-width:700px){.topbar{font-size:.82rem}.topbar>div{justify-content:center;padding:8px var(--gx)}.topbar p{display:none}.topbar .tb-c{gap:18px;flex-wrap:wrap;justify-content:center}}
