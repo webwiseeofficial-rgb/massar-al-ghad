@@ -673,6 +673,6 @@ footer .foot-brand .logo-img.logo-full{height:56px}
 .p-logo img{display:block;height:84px;width:auto;max-width:100%;object-fit:contain}
 .p-logo.plaque img{height:104px;border-radius:12px;box-shadow:0 6px 16px rgba(16,20,40,.2)}
 @media(max-width:520px){.s-logo{height:230px}}
-.panel .p-logo img{height:84px;width:auto;max-width:100%}
+.panel .p-logo img{height:44px;width:auto;max-width:100%}
 .panel .p-logo.plaque img{height:124px;width:auto;max-width:none;border-radius:12px}
 .s-logo{height:clamp(240px,25vw,310px)}
