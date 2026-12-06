@@ -217,7 +217,7 @@ $('#pcsv').onclick=()=>{const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,rows=
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=(paid?'encaissements-':'a-encaisser-')+ymd(new Date())+'.csv';a.click();URL.revokeObjectURL(a.href)};
 
 /* ---------- logo du site ---------- */
-const LOGOS=[['logo','logoH','logo-compact.svg','#fff'],['logo_light','logoF','logo-compact-light.svg','#0B1F4D']];
+const LOGOS=[['logo','logoH','logo-compact.svg?v=2','#fff'],['logo_light','logoF','logo-compact-light.svg?v=2','#0B1F4D']];
 function logoCard(t){return `<div class="a-card"><h3>${t.logoT}</h3><p class="a-hint">${t.logoHint}</p><div class="a-logos">${LOGOS.map(([k,l,def,bg])=>`<div class="a-logobox"><b>${t[l]}</b><div class="a-logoprev" style="background:${bg}"><img data-lp="${k}" data-def="${def}" src="${esc(SET[k]||def)}" alt=""></div><input type="hidden" name="${k}" value="${esc(SET[k])}"><div class="a-lbtns"><button type="button" class="a-pill" data-lup="${k}">${ic('image')}${t.logoUp}</button><button type="button" class="a-pill" data-lreset="${k}"${SET[k]?'':' hidden'}>${t.logoReset}</button></div></div>`).join('')}</div><input type="file" id="lfile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></div>`}
 async function logoBlob(f){if(f.type=='image/svg+xml')return f;const bm=await createImageBitmap(f),s=Math.min(1,900/bm.width),cv=document.createElement('canvas');cv.width=Math.round(bm.width*s);cv.height=Math.round(bm.height*s);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);return new Promise(r=>cv.toBlob(r,'image/png'))}
 async function saveLogoKey(k,url){const data={};Object.keys(SET0).forEach(x=>data[x]=x==k?url:String(SET[x]??''));
