@@ -39,7 +39,7 @@ const modePills=(c,l,p)=>parseModes(c).map(k=>`<span class="${p||''}mode m-${k}"
 const SET0={phone:'+213 541 89 68 56',whatsapp:'213541896856',email:'',facebook:'https://www.facebook.com/profile.php?id=61582728515930',instagram:'https://www.instagram.com/massardemain/',
 alger_s_fr:'Hussein Dey, Alger, en face du tramway Tripoli',alger_s_ar:'حسين داي، الجزائر، أمام ترامواي طرابلس',
 alger_fr:'École de Hussein Dey, en face de la station de tramway Tripoli (mosquée), près de la gare et du métro, juste à côté de la préfecture de police (14), Alger.',alger_ar:'مقر مدرسة حسين داي، أمام محطة ترامواي طرابلس (مسجد)، وقريب من محطة القطار والمترو، بالضبط جانب محافظة الشرطة (14)، الجزائر العاصمة.',alger_map:'Tramway Tripoli Hussein Dey Alger',
-boum_s_fr:'Alilikia, wilaya de Boumerdès',boum_s_ar:'عليليقية، ولاية بومرداس',boum_fr:'École d’Alilikia, wilaya de Boumerdès.',boum_ar:'مقر مدرسة عليليقية، ولاية بومرداس.',boum_map:'Alilikia Boumerdès',logo:'',logo_light:''};
+boum_s_fr:'Alilikia, wilaya de Boumerdès',boum_s_ar:'عليليقية، ولاية بومرداس',boum_fr:'École d’Alilikia, wilaya de Boumerdès.',boum_ar:'مقر مدرسة عليليقية، ولاية بومرداس.',boum_map:'Alilikia Boumerdès',logo:'',logo_light:'',logo_hd:'',logo_bm:''};
 let SET={...SET0};
 const mergeSet=d=>{if(d)Object.keys(SET0).forEach(k=>{if(d[k]!=null)SET[k]=d[k]})};
 const hasBoum=()=>!!(SET.boum_s_fr||SET.boum_s_ar||SET.boum_fr||SET.boum_ar);

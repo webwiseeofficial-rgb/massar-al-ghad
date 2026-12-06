@@ -36,3 +36,7 @@ Footer social links (Facebook, Instagram) are in `layout.js`.
 - **Prix** : champ « Prix (DA) » dans Admin > Formations > modifier (colonne `courses.price`). Sert au montant par défaut et au « reste à encaisser ». Les anciens encaissements sans montant sont comptés au prix de la formation.
 - **Logo** (Admin > Contact du site > Logo du site) : changer le logo de l'en-tête (fond clair) et, séparément, celui du pied de page (fond sombre). PNG, JPG, WebP ou SVG, 5 Mo max, enregistré tout de suite dans le bucket `site-assets`. « Rétablir l'original » revient au logo d'origine.
 - **Important** : relancer `supabase.sql` une fois (colonnes `amount`, `pay_method`, `price` et bucket `site-assets`).
+
+
+## Logos des deux écoles
+Accueil (section « Nos deux écoles ») et Accès affichent un logo par école : Hussein Dey (par défaut le logo du site) et Boumerdès (img/ecole-leadership-boumerdes.png). Les deux se changent dans Admin > Contact du site > Logo (clés logo_hd, logo_bm).
