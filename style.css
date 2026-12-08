@@ -697,3 +697,6 @@ footer .fbrand .fschools+.btn{margin-top:26px}
  footer .fbrand>.fsoc{grid-column:2;grid-row:2;justify-self:end;margin-top:22px}
  footer .fbrand .fsoc div{justify-content:flex-end}
 }
+
+/* badge d'agrément (page Accès) */
+.panel .agr{display:inline-flex;align-items:center;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:#E8F0FF;color:#2347C8;font-weight:700;font-size:.9rem}
