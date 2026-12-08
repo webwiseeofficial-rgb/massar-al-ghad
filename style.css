@@ -686,3 +686,14 @@ footer .fschool h5{margin:8px 0 0;font:700 .95rem/1.35 'Plus Jakarta Sans',syste
 footer .fbrand .fschool p{margin:0;font-size:.86rem;line-height:1.6;color:#AEB4D6;font-weight:400;max-width:26em;white-space:normal}
 footer .fbrand .fschools+.btn{margin-top:26px}
 @media(max-width:600px){footer .fschools{gap:22px}footer .fschool .foot-brand .logo-img.logo-full{height:44px}footer .fschool .fs-lead{height:56.2px}footer .fschool h5{font-size:.88rem}footer .fbrand .fschool p{font-size:.8rem}}
+
+/* pied de page : disposition en deux rangées (écoles en haut, liens en bas) */
+@media(min-width:1001px){
+ footer .fgrid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:clamp(36px,4vw,56px)}
+ footer .fbrand{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:48px;padding-bottom:clamp(32px,3.5vw,48px);border-bottom:1px solid rgba(255,255,255,.12)}
+ footer .fbrand .fschools{grid-column:1;grid-row:1/span 2;flex-direction:row;align-items:flex-start;gap:clamp(40px,6vw,88px)}
+ footer .fbrand .fschool{max-width:25em}
+ footer .fbrand>.btn{grid-column:2;grid-row:1;justify-self:end;align-self:end;margin:0}
+ footer .fbrand>.fsoc{grid-column:2;grid-row:2;justify-self:end;margin-top:22px}
+ footer .fbrand .fsoc div{justify-content:flex-end}
+}
