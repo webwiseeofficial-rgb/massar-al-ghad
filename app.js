@@ -28,10 +28,10 @@ function embed(u){u=(u||'').trim();if(!u||!SAFEURL(u))return '';let m;
  return ''}
 function renderCourse(l){const box=$('#cpage');if(!box)return;
  const q=QS.get('c')||'',c=COURSES.find(x=>String(x.id)==q)||COURSES.find(x=>slug(x.fr)==q),t=TC[l];
- if(!c){if(!READY)return;document.title=t.nf+' | Massar Al Ghad';$('#cbody').hidden=true;$('#chero').innerHTML=`<h1>${t.nf}</h1><p>${t.nfp}</p><a class="btn" href="formations.html">${t.nfb}</a>`;return}
+ if(!c){if(!READY)return;document.title=t.nf+' | Massar El Ghad';$('#cbody').hidden=true;$('#chero').innerHTML=`<h1>${t.nf}</h1><p>${t.nfp}</p><a class="btn" href="formations.html">${t.nfb}</a>`;return}
  $('#cbody').hidden=false;
  const k=CATS[c.cat]||CATS.info,name=c[l]||c.fr,tools=String(c.tools||'').split(/\s*[·,،]\s*/).filter(Boolean);
- document.title=name+' | Massar Al Ghad';
+ document.title=name+' | Massar El Ghad';
  $('#chero').innerHTML=`<span class="tag" style="--t:${k.c}">${k[l]}</span><h1>${escH(name)}</h1><p>${dur(c.months,l)}${tools.length?' · '+escH(tools.join(' · ')):''}</p>`;
  const v=embed(c.video);
  $('#cvideo').innerHTML=v?`<div class="cp-media">${v}</div>`:`<div class="cp-media cp-cover" style="background:linear-gradient(135deg,${k.c},${k.c2})">${artIn(c)}</div>`;

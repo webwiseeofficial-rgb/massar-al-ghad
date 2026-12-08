@@ -676,3 +676,12 @@ footer .foot-brand .logo-img.logo-full{height:56px}
 .panel .p-logo img{height:44px;width:auto;max-width:100%}
 .panel .p-logo.plaque img{height:124px;width:auto;max-width:none;border-radius:12px}
 .s-logo{height:clamp(240px,25vw,310px)}
+
+/* pied de page : deux écoles */
+footer .fschools{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+footer .fschool{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+footer .fschool .foot-brand .logo-img.logo-full{height:56px}
+footer .fschool .fs-lead{display:block;height:108px;width:auto;border-radius:10px}
+footer .fbrand .fschool p{margin:0;font-size:.92rem;line-height:1.4;color:#C9CEE8;font-weight:600;max-width:none;white-space:nowrap}
+footer .fbrand .fschools+.btn{margin-top:22px}
+@media(max-width:600px){footer .fschools{gap:18px 22px}footer .fschool .foot-brand .logo-img.logo-full{height:44px}footer .fschool .fs-lead{height:68px}footer .fbrand .fschool p{font-size:.82rem}}
