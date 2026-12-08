@@ -25,6 +25,7 @@ alter table registrations add column if not exists paid_at timestamptz;
 alter table registrations add column if not exists amount int;
 alter table registrations add column if not exists pay_method text;
 alter table courses add column if not exists price int;
+alter table courses add column if not exists dur_unit text default 'months';
 update registrations set paid=false where paid is null;
 -- Informations de contact modifiables depuis l'admin (une seule ligne, id = 1)
 create table if not exists settings(id int primary key check(id=1),data jsonb not null default '{}'::jsonb,updated_at timestamptz default now());

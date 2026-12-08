@@ -4,7 +4,7 @@ let CAT=QS.get('cat')||'all';if(CAT!='all'&&!CATS[CAT])CAT='all';
 const CIMG={info:'img/web.jpg',sec:'img/secretariat.jpg',ges:'img/comptabilite.jpg',lan:'img/anglais.jpg'};
 const T={fr:{all:'Toutes',pick:'Choisir une formation',ok:'Merci ! Nous vous rappelons très vite.',pickMode:'Choisir le mode',err:'Envoi impossible. Appelez-nous.',send:'Envoi…',n:n=>n+(n>1?' formations':' formation')},
 ar:{all:'الكل',pick:'اختر تكوينًا',ok:'شكرًا لك! سنتصل بك قريبًا.',pickMode:'اختر نمط التكوين',err:'تعذّر الإرسال. اتصل بنا.',send:'جارٍ الإرسال…',n:n=>n+(n>2&&n<11?' تكوينات':' تكوينًا')}};
-const card=(c,l)=>{const k=CATS[c.cat];return `<article class="course" data-href="${courseUrl(c)}"><div class="art" style="background:linear-gradient(135deg,${k.c},${k.c2})">${artIn(c)}</div><span class="tag" style="--t:${k.c}">${k[l]}</span><h4>${c[l]}</h4><small>${c.tools||''}</small><div class="modes">${modePills(c,l)}</div><div class="foot"><b>${dur(c.months,l)}</b><a class="go" href="${courseUrl(c)}" aria-label="${c[l]}">→</a></div></article>`};
+const card=(c,l)=>{const k=CATS[c.cat];return `<article class="course" data-href="${courseUrl(c)}"><div class="art" style="background:linear-gradient(135deg,${k.c},${k.c2})">${artIn(c)}</div><span class="tag" style="--t:${k.c}">${k[l]}</span><h4>${c[l]}</h4><small>${c.tools||''}</small><div class="modes">${modePills(c,l)}</div><div class="foot"><b>${dur(c.months,l,c.dur_unit)}</b><a class="go" href="${courseUrl(c)}" aria-label="${c[l]}">→</a></div></article>`};
 function render(){const l=LANG;
  renderCourse(l);
  if($('#chips'))$('#chips').innerHTML=['all',...Object.keys(CATS)].map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==CAT}">${k=='all'?T[l].all:CATS[k][l]}</button>`).join('');
@@ -32,11 +32,11 @@ function renderCourse(l){const box=$('#cpage');if(!box)return;
  $('#cbody').hidden=false;
  const k=CATS[c.cat]||CATS.info,name=c[l]||c.fr,tools=String(c.tools||'').split(/\s*[·,،]\s*/).filter(Boolean);
  document.title=name+' | Massar El Ghad';
- $('#chero').innerHTML=`<span class="tag" style="--t:${k.c}">${k[l]}</span><h1>${escH(name)}</h1><p>${dur(c.months,l)}${tools.length?' · '+escH(tools.join(' · ')):''}</p>`;
+ $('#chero').innerHTML=`<span class="tag" style="--t:${k.c}">${k[l]}</span><h1>${escH(name)}</h1><p>${dur(c.months,l,c.dur_unit)}${tools.length?' · '+escH(tools.join(' · ')):''}</p>`;
  const v=embed(c.video);
  $('#cvideo').innerHTML=v?`<div class="cp-media">${v}</div>`:`<div class="cp-media cp-cover" style="background:linear-gradient(135deg,${k.c},${k.c2})">${artIn(c)}</div>`;
  const d=(l=='ar'?c.desc_ar:c.desc_fr)||t.nodesc;
- $('#cdesc').innerHTML=`<h2>${t.about}</h2><p class="cp-desc">${escH(d)}</p><div class="cp-facts"><div><small>${t.dur}</small><b>${dur(c.months,l)}</b></div><div><small>${t.dom}</small><b>${k[l]}</b></div><div><small>${t.lieu}</small><div class="cp-modes">${modePills(c,l)}</div></div></div>`+(tools.length?`<h3>${t.tools}</h3><div class="cp-tools">${tools.map(x=>`<span>${escH(x)}</span>`).join('')}</div>`:'');
+ $('#cdesc').innerHTML=`<h2>${t.about}</h2><p class="cp-desc">${escH(d)}</p><div class="cp-facts"><div><small>${t.dur}</small><b>${dur(c.months,l,c.dur_unit)}</b></div><div><small>${t.dom}</small><b>${k[l]}</b></div><div><small>${t.lieu}</small><div class="cp-modes">${modePills(c,l)}</div></div></div>`+(tools.length?`<h3>${t.tools}</h3><div class="cp-tools">${tools.map(x=>`<span>${escH(x)}</span>`).join('')}</div>`:'');
  $('#ccourse').value=c.fr;$('#cformname').textContent=t.reserve+' '+name;
  $('#cmoreT').textContent=t.more;
  $('#cgridmore').innerHTML=COURSES.filter(x=>x!==c).sort((a,b)=>(b.cat==c.cat)-(a.cat==c.cat)).slice(0,3).map(x=>card(x,l)).join('')}

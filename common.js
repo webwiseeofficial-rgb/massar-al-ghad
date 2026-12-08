@@ -46,7 +46,7 @@ const hasBoum=()=>!!(SET.boum_s_fr||SET.boum_s_ar||SET.boum_fr||SET.boum_ar);
 const intl=x=>{let d=String(x||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='213'+d.slice(1);return d};
 const waNum=()=>intl(SET.whatsapp||SET.phone);
 const escH=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const dur=(m,l)=>l=='fr'?m+' mois':m==1?'شهر':m==2?'شهران':m+' أشهر';
+const dur=(m,l,u)=>u=='days'?(l=='fr'?m+(m==1?' jour':' jours'):m==1?'يوم':m==2?'يومان':m<=10?m+' أيام':m+' يومًا'):(l=='fr'?m+' mois':m==1?'شهر':m==2?'شهران':m+' أشهر');
 let LANG=localStorage.getItem('lang')||'fr';
 const sb=(window.CFG&&CFG.SUPABASE_URL&&window.supabase)?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
 const SETP=sb?sb.from('settings').select('data').eq('id',1).maybeSingle().then(({data})=>{if(data&&data.data)mergeSet(data.data)},()=>{}):Promise.resolve();

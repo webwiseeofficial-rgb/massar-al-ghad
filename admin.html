@@ -127,7 +127,7 @@
       <label><span><span class="fr">Nom (français)</span><span class="ar">الاسم (بالفرنسية)</span></span><input name="fr" required></label>
       <label><span><span class="fr">Nom (arabe)</span><span class="ar">الاسم (بالعربية)</span></span><input name="ar" required dir="rtl"></label>
       <label><span><span class="fr">Catégorie</span><span class="ar">الفئة</span></span><select name="cat" id="ccat"></select></label>
-      <label><span><span class="fr">Durée (mois)</span><span class="ar">المدة (بالأشهر)</span></span><input name="months" type="number" min="1" max="36" value="3" required></label>
+      <label><span><span class="fr">Durée</span><span class="ar">المدة</span></span><div class="a-dur"><input name="months" type="number" min="1" max="365" value="3" required><select name="dur_unit" aria-label="Unité / الوحدة"><option value="months">Mois · أشهر</option><option value="days">Jours · أيام</option></select></div></label>
       <label><span><span class="fr">Prix (DA)</span><span class="ar">السعر (د.ج)</span></span><input name="price" type="number" min="0" step="100" placeholder="15000" dir="ltr"></label>
       <label class="wide"><span><span class="fr">Contenu / outils</span><span class="ar">المحتوى / الأدوات</span></span><input name="tools" placeholder="Word · Excel · PowerPoint"></label>
       <label class="wide"><span><span class="fr">Description (français)</span><span class="ar">الوصف (بالفرنسية)</span></span><textarea name="desc_fr" rows="3"></textarea></label>

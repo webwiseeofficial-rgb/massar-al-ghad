@@ -221,3 +221,6 @@ td{white-space:nowrap;padding:12px 13px;border-bottom:1px solid var(--line);vert
 .a-setform .a-hint{color:var(--mut);font-weight:600;font-size:.82rem;margin:-6px 0 14px}
 @media(max-width:560px){.a-logos{grid-template-columns:1fr}}
 .a-lbtns .a-pill{display:inline-flex;align-items:center;gap:8px}.a-lbtns .a-pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* durée : nombre + unité (mois / jours) */
+.a-dur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px}
