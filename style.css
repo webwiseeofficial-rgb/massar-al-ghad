@@ -681,8 +681,8 @@ footer .foot-brand .logo-img.logo-full{height:56px}
 footer .fschools{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
 footer .fschool{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 footer .fschool .foot-brand .logo-img.logo-full{display:block;height:56px;width:auto}
-footer .fschool .fs-lead{display:block;height:66px;width:auto}
+footer .fschool .fs-lead{display:block;height:71.5px;width:auto}
 footer .fschool h5{margin:8px 0 0;font:700 .95rem/1.35 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;letter-spacing:0}
 footer .fbrand .fschool p{margin:0;font-size:.86rem;line-height:1.6;color:#AEB4D6;font-weight:400;max-width:26em;white-space:normal}
 footer .fbrand .fschools+.btn{margin-top:26px}
-@media(max-width:600px){footer .fschools{gap:22px}footer .fschool .foot-brand .logo-img.logo-full{height:44px}footer .fschool .fs-lead{height:52px}footer .fschool h5{font-size:.88rem}footer .fbrand .fschool p{font-size:.8rem}}
+@media(max-width:600px){footer .fschools{gap:22px}footer .fschool .foot-brand .logo-img.logo-full{height:44px}footer .fschool .fs-lead{height:56.2px}footer .fschool h5{font-size:.88rem}footer .fbrand .fschool p{font-size:.8rem}}
